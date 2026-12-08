@@ -139,7 +139,10 @@ export async function renderDashboard(container, user) {
       await refresh();
     } catch (error) {
       console.error(error);
-      toast(error.message || "Could not start the activity timer.", "error");
+      const message = error.code === "permission-denied"
+        ? "Firestore denied this timer. Deploy the latest firestore.rules to this Firebase project and verify the signed-in account."
+        : error.message || "Could not start the activity timer.";
+      toast(message, "error");
     } finally {
       button.disabled = false;
     }
