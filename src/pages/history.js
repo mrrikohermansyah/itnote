@@ -28,7 +28,7 @@ export async function renderHistory(container, user) {
     <section class="panel" style="padding:16px">
       <div class="history-toolbar">
         <div class="search-field">
-          <input id="history-search" type="search" placeholder="Search inventory, user, location, remarks" />
+          <input id="history-search" type="search" placeholder="Search inventory, handled user, location, remarks" />
         </div>
       </div>
       <div class="filter-row" style="margin-top:12px">
@@ -150,13 +150,13 @@ export async function renderHistory(container, user) {
     content.innerHTML = `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Date</th><th>Inventory</th><th>User</th><th>Location</th><th>Code</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Date</th><th>Inventory</th><th>Handled User</th><th>Location</th><th>Code</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody>
             ${rows.map((activity) => `
               <tr>
                 <td>${escapeHtml(activity.activityDate)}</td>
                 <td>${escapeHtml(activity.inventoryCode || "-")}</td>
-                <td>${escapeHtml(activity.userName)}</td>
+                <td>${escapeHtml(activity.userName || "-")}</td>
                 <td>${escapeHtml(activity.location)}</td>
                 <td>${escapeHtml(activity.workCode)}</td>
                 <td><span class="${activity.status === "running" ? "history-timer-duration" : ""}" data-activity-id="${escapeHtml(activity.id)}">${escapeHtml(formatDuration(activityDurationMs(activity)))}</span></td>
@@ -180,7 +180,7 @@ export async function renderHistory(container, user) {
             </div>
             <div class="activity-meta">
               <span>Date: <strong>${escapeHtml(activity.activityDate)}</strong></span>
-              <span>User: <strong>${escapeHtml(activity.userName)}</strong></span>
+              <span>Handled user: <strong>${escapeHtml(activity.userName || "-")}</strong></span>
               <span>Location: <strong>${escapeHtml(activity.location)}</strong></span>
               <span>Duration: <strong class="${activity.status === "running" ? "history-timer-duration" : ""}" data-activity-id="${escapeHtml(activity.id)}">${escapeHtml(formatDuration(activityDurationMs(activity)))}</strong></span>
             </div>
@@ -271,8 +271,8 @@ async function openHistoryEditor(user, activity, onSaved) {
               <input id="edit-inventoryCode" name="inventoryCode" value="${escapeHtml(activity.inventoryCode || "")}" />
             </div>
             <div class="field">
-              <label for="edit-userName">User Name *</label>
-              <input id="edit-userName" name="userName" value="${escapeHtml(activity.userName || "")}" required />
+              <label for="edit-userName">Handled User Name *</label>
+              <input id="edit-userName" name="userName" value="${escapeHtml(activity.userName || "")}" placeholder="Name of the person you assisted" required />
             </div>
             <div class="field">
               <label for="edit-location">Location *</label>

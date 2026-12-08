@@ -18,10 +18,15 @@
 
 ## Firebase Rules
 
-Deploy the rules from a machine with Firebase CLI access:
+Publishing the website (for example, to GitHub Pages) does **not** publish Firestore rules. The app currently uses Firebase project `itnote-95f9f`; verify that this matches `projectId` in `src/config/firebase-config.js` before deploying.
+
+From the project root on a machine with Firebase CLI access:
 
 ```powershell
 firebase login
-firebase use <project-id>
-firebase deploy --only firestore:rules
+firebase deploy --only firestore:rules --project itnote-95f9f
 ```
+
+Wait for Firebase CLI to confirm that the rules were released, then reload the app. If you do not use the CLI, open the matching project in Firebase Console, go to **Firestore Database → Rules**, replace the rules with the contents of `firestore.rules`, and click **Publish**.
+
+The immediate-start timer requires rules that allow an owner to create an incomplete `running` timer (its work code starts empty). Each activity tracks its own running/paused state, so multiple timers can run independently without a shared active-state document.

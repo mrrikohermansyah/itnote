@@ -22,9 +22,9 @@
 
 ## Milestone 4-6: Dashboard, timer, and history
 
-- Implemented: dashboard cards for active timers only, a live seven-day duration chart, immediate timer start, transaction-based active state, timer detail capture while running, timer cancellation, manual creation, and history filters, search, edit, delete, and duplicate.
+- Implemented: dashboard cards for all active timers, a live seven-day duration chart, immediate timer start, concurrent independent timers, manually entered handled-user names, timer detail capture while running, timer cancellation, manual creation, and history filters, search, edit, delete, and duplicate.
 - Pending: end-to-end browser testing.
-- Firestore rules now permit incomplete work-code values only for active timer records; deploy the updated `firestore.rules` before using this flow.
+- Firestore rules permit incomplete work-code values only for active timer records; deploy the updated `firestore.rules` before using this flow.
 
 ## Milestone 7-8: Statistics and Excel
 

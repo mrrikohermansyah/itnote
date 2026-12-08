@@ -109,10 +109,9 @@ export async function renderDashboard(container, user) {
 
   container.querySelector("#start-action").addEventListener("click", async (event) => {
     const button = event.currentTarget;
-    const { profile } = getShellContext();
     const initialValues = {
       inventoryCode: "",
-      userName: profile?.displayName || user.displayName || "",
+      userName: "",
       location: "",
       workCode: "",
       remarks: "",
@@ -401,7 +400,7 @@ function activityCard(activity, today) {
       ${previous ? `<p class="muted">Original date: ${escapeHtml(activity.activityDate)}</p>` : ""}
       ${!detailsComplete && ["running", "paused"].includes(activity.status) ? `<p class="activity-incomplete-note">Timer is active. Add the required details to complete this record.</p>` : ""}
       <div class="activity-meta">
-        <span>User: <strong>${escapeHtml(activity.userName)}</strong></span>
+        <span>Handled user: <strong>${escapeHtml(activity.userName || "-")}</strong></span>
         <span>Location: <strong>${escapeHtml(activity.location)}</strong></span>
         <span>Work code: <strong>${escapeHtml(activity.workCode)}</strong></span>
         <span>Duration: <strong class="${activity.status === "running" ? "timer-duration" : ""}" data-activity-id="${escapeHtml(activity.id)}">${escapeHtml(formatDuration(elapsed))}</strong></span>
@@ -466,8 +465,8 @@ async function openActivityModal(user, activity, mode) {
               <input id="inventoryCode" name="inventoryCode" value="${escapeHtml(existing.inventoryCode || "")}" />
             </div>
             <div class="field">
-              <label for="userName">User Name *</label>
-              <input id="userName" name="userName" value="${escapeHtml(existing.userName || profile?.displayName || "")}" required />
+              <label for="userName">Handled User Name *</label>
+              <input id="userName" name="userName" value="${escapeHtml(existing.userName || "")}" placeholder="Name of the person you assisted" required />
             </div>
             <div class="field">
               <label for="location">Location *</label>
